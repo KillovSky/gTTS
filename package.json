@@ -1,31 +1,52 @@
 {
   "name": "@killovsky/gtts",
-  "version": "1.0.0",
-  "description": "Repositório do módulo de geração de texto para fala Google, gTTS.",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Texto para fala com o Google Translate para Node.js, com CLI e TypeScript.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "gtts-say": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "samples",
+    "readme.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "node test.js"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "pretest": "npm run build",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:watch": "node --import tsx --test --watch tests/*.test.ts",
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/KillovSky/gTTS.git"
   },
   "keywords": [
-    "buffer",
-    "download",
-    "easy",
-    "google",
-    "gtts",
-    "language",
-    "no-dependencies",
-    "read",
-    "sound",
-    "speech",
-    "text",
-    "text-to-speech",
-    "translate",
     "tts",
-    "voice"
+    "text-to-speech",
+    "speech",
+    "cli",
+    "typescript",
+    "esm",
+    "commonjs",
+    "zero-dependency"
   ],
   "author": "KillovSky",
   "license": "MIT",
@@ -33,6 +54,16 @@
     "url": "https://github.com/KillovSky/gTTS/issues"
   },
   "homepage": "https://github.com/KillovSky/gTTS#readme",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.14.15",
+    "tsup": "^8.2.4",
+    "tsx": "^4.23.12",
+    "typescript": "^5.5.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "funding": [
     {
       "type": "kofi",

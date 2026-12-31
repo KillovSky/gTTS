@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: Se usar este software, cite com os dados abaixo.
+type: software
+title: "@killovsky/gtts"
+abstract: "Texto para fala com o Google Translate para Node.js, com CLI e TypeScript."
+authors:
+  - alias: KillovSky
+repository-code: "https://github.com/KillovSky/gTTS"
+url: "https://www.npmjs.com/package/@killovsky/gtts"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-31"
